@@ -767,7 +767,7 @@ class AppSettings private constructor(context: Context) {
     private val _crossfade = MutableStateFlow(prefs.getBoolean(KEY_CROSSFADE, true))
     val crossfade: StateFlow<Boolean> = _crossfade.asStateFlow()
     
-    private val _crossfadeDuration = MutableStateFlow(prefs.getFloat(KEY_CROSSFADE_DURATION, 4f))
+    private val _crossfadeDuration = MutableStateFlow(prefs.getFloat(KEY_CROSSFADE_DURATION, 4f).coerceIn(0.1f, 10.0f))
     val crossfadeDuration: StateFlow<Float> = _crossfadeDuration.asStateFlow()
 
     private val _crossfadeRepeatOne = MutableStateFlow(prefs.getBoolean(KEY_CROSSFADE_REPEAT_ONE, true))
@@ -5736,7 +5736,7 @@ private val _autoCheckForUpdates = MutableStateFlow(prefs.getBoolean(KEY_AUTO_CH
      * Validates crossfade duration
      */
     private fun isValidCrossfadeDuration(duration: Float): Boolean {
-        return duration in 0.1f..12.0f
+        return duration.isFinite() && duration in 0.1f..10.0f
     }
     
     /**
@@ -5753,7 +5753,7 @@ private val _autoCheckForUpdates = MutableStateFlow(prefs.getBoolean(KEY_AUTO_CH
         // Playback Settings
         _gaplessPlayback.value = prefs.getBoolean(KEY_GAPLESS_PLAYBACK, true)
         _crossfade.value = prefs.getBoolean(KEY_CROSSFADE, true)
-        _crossfadeDuration.value = prefs.getFloat(KEY_CROSSFADE_DURATION, 4f)
+        _crossfadeDuration.value = prefs.getFloat(KEY_CROSSFADE_DURATION, 4f).coerceIn(0.1f, 10.0f)
         _crossfadeRepeatOne.value = prefs.getBoolean(KEY_CROSSFADE_REPEAT_ONE, true)
         _audioNormalization.value = prefs.getBoolean(KEY_AUDIO_NORMALIZATION, true)
         _replayGain.value = prefs.getBoolean(KEY_REPLAY_GAIN, false)
