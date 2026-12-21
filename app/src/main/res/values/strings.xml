@@ -1319,7 +1319,7 @@
     <string name="settings_remember_queue">Remember the queue</string>
     <string name="settings_remember_queue_desc">Restore the queue when you reopen the app.</string>
     <string name="settings_crossfade_min">0.5s</string>
-    <string name="settings_crossfade_max">12s</string>
+    <string name="settings_crossfade_max">10s</string>
 
     <string name="list_queue_behavior_title">Playing from a list</string>
     <string name="list_queue_behavior_desc">What should happen to the current queue?</string>
