@@ -193,8 +193,8 @@ fun CrossfadeSettingsScreen(
                                     Spacer(modifier = Modifier.height(8.dp))
                                     val crossfadeSliderState = rememberSyncedSliderState(
                                         value = crossfadeDuration,
-                                        steps = 22,
-                                        valueRange = 0.5f..12f
+                                        steps = 18,
+                                        valueRange = 0.5f..10f
                                     )
                                     Slider(
                                         state = crossfadeSliderState,
