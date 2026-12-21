@@ -113,7 +113,7 @@
         </receiver>
 
         <!-- Standard Media3 button receiver so external controllers, widgets (KWGT),
-             automation apps, and headsets discover Rhythm as a media button target. -->
+             automation apps, and headsets discover Pearl Beat as a media button target. -->
         <receiver
             android:name="androidx.media3.session.MediaButtonReceiver"
             android:exported="true"
@@ -125,7 +125,7 @@
         
 
 
-        <!-- Rhythm Music Widget (Modern Glance with Material 3) -->
+        <!-- Pearl Beat Music Widget (Modern Glance with Material 3) -->
         <receiver
             android:name=".infrastructure.widget.glance.RhythmWidgetReceiver"
             android:exported="true"
@@ -143,7 +143,7 @@
         <receiver
             android:name=".infrastructure.widget.glance.RhythmLyricsWidgetReceiver"
             android:exported="true"
-            android:label="Rhythm Lyrics"
+            android:label="Pearl Beat Lyrics"
             android:enabled="true">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
@@ -153,11 +153,11 @@
                 android:resource="@xml/lyric_widget" />
         </receiver>
 
-        <!-- Rhythm Cookie Widget -->
+        <!-- Pearl Beat Cookie Widget -->
         <receiver
             android:name=".infrastructure.widget.glance.RhythmCookieWidgetReceiver"
             android:exported="true"
-            android:label="Rhythm Cookie"
+            android:label="Pearl Beat Cookie"
             android:enabled="true">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
@@ -167,11 +167,11 @@
                 android:resource="@xml/rhythm_cookie_widget_info" />
         </receiver>
 
-        <!-- Rhythm Stats Widget -->
+        <!-- Pearl Beat Stats Widget -->
         <receiver
             android:name=".infrastructure.widget.glance.RhythmStatsWidgetReceiver"
             android:exported="true"
-            android:label="Rhythm Stats"
+            android:label="Pearl Beat Stats"
             android:enabled="true">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
